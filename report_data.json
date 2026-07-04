@@ -1,0 +1,127 @@
+{
+  "n_users": 2500,
+  "n_attrs": 800,
+  "n_ratings": 85200,
+  "sparsity": 0.9574,
+  "type_dist": {
+    "历史文化": 168,
+    "户外探险": 167,
+    "美食购物": 165,
+    "自然风光": 161,
+    "主题乐园": 139
+  },
+  "rating_dist": {
+    "1": 6235,
+    "2": 11984,
+    "3": 18713,
+    "4": 23831,
+    "5": 24437
+  },
+  "gender": {
+    "女": 1328,
+    "男": 1172
+  },
+  "age_range": "18-65",
+  "age_median": 32,
+  "top5_attrs": [
+    {
+      "attraction_id": "A0001",
+      "name": "九寨沟风景名胜区",
+      "type": "自然风光",
+      "city": "阿坝",
+      "avg_rating": 3.2,
+      "num_reviews": 6000
+    },
+    {
+      "attraction_id": "A0002",
+      "name": "张家界国家森林公园",
+      "type": "自然风光",
+      "city": "张家界",
+      "avg_rating": 4.9,
+      "num_reviews": 6000
+    },
+    {
+      "attraction_id": "A0003",
+      "name": "黄山风景区",
+      "type": "自然风光",
+      "city": "黄山",
+      "avg_rating": 4.5,
+      "num_reviews": 500
+    },
+    {
+      "attraction_id": "A0004",
+      "name": "桂林漓江风景区",
+      "type": "自然风光",
+      "city": "桂林",
+      "avg_rating": 3.1,
+      "num_reviews": 6000
+    },
+    {
+      "attraction_id": "A0005",
+      "name": "杭州西湖",
+      "type": "自然风光",
+      "city": "杭州",
+      "avg_rating": 3.7,
+      "num_reviews": 10000
+    }
+  ],
+  "eval": {
+    "User-CF": {
+      "RMSE": 1.3448,
+      "MAE": 1.118,
+      "Precision@5": 0.025,
+      "Recall@5": 0.0062,
+      "F1@5": 0.0095,
+      "HitRate@5": 0.1167,
+      "NDCG@5": 0.0248,
+      "Precision@10": 0.0162,
+      "Recall@10": 0.0078,
+      "F1@10": 0.0101,
+      "HitRate@10": 0.1375,
+      "NDCG@10": 0.0188,
+      "Precision@20": 0.0217,
+      "Recall@20": 0.0209,
+      "F1@20": 0.0204,
+      "HitRate@20": 0.2458,
+      "NDCG@20": 0.0238
+    },
+    "Item-CF": {
+      "RMSE": 1.3448,
+      "MAE": 1.118,
+      "Precision@5": 0.025,
+      "Recall@5": 0.0062,
+      "F1@5": 0.0095,
+      "HitRate@5": 0.1167,
+      "NDCG@5": 0.0248,
+      "Precision@10": 0.0162,
+      "Recall@10": 0.0078,
+      "F1@10": 0.0101,
+      "HitRate@10": 0.1375,
+      "NDCG@10": 0.0188,
+      "Precision@20": 0.0217,
+      "Recall@20": 0.0209,
+      "F1@20": 0.0204,
+      "HitRate@20": 0.2458,
+      "NDCG@20": 0.0238
+    },
+    "NCF": {
+      "RMSE": 1.2396,
+      "MAE": 1.0718,
+      "Precision@5": 0.0225,
+      "Recall@5": 0.0062,
+      "F1@5": 0.0094,
+      "HitRate@5": 0.1,
+      "NDCG@5": 0.0221,
+      "Precision@10": 0.0242,
+      "Recall@10": 0.0125,
+      "F1@10": 0.0158,
+      "HitRate@10": 0.2125,
+      "NDCG@10": 0.0236,
+      "Precision@20": 0.0242,
+      "Recall@20": 0.027,
+      "F1@20": 0.0241,
+      "HitRate@20": 0.3625,
+      "NDCG@20": 0.0272
+    }
+  }
+}

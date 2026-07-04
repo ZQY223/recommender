@@ -1,0 +1,609 @@
+/* ============================================================
+   Bauhaus Constructivist Design System
+   Frontend-Design Anchor: Brutalist (hard offset, pure primaries)
+   UI-UX-Pro-Max Match:    Neubrutalism (3px+ borders, 4px shadow)
+   Typeface:  Outfit (geometric sans, Bauhaus DNA)
+   Palette:   Red #D02020 / Blue #1040C0 / Yellow #F0C020
+   Structure: Binary radii (0 or 9999px), 2-4px black borders,
+              hard offset shadows only (no blur, no gradient)
+   ============================================================ */
+
+/* --- Design Tokens --- */
+:root {
+  /* Bauhaus primaries */
+  --red:          #D02020;
+  --red-dark:     #A01818;
+  --blue:         #1040C0;
+  --blue-dark:    #0C3090;
+  --yellow:       #F0C020;
+  --yellow-dark:  #C09A10;
+
+  /* Surfaces */
+  --canvas:       #F0F0F0;
+  --black:        #121212;
+  --white:        #FFFFFF;
+  --muted:        #E0E0E0;
+  --text-on-dark: #E8E8E8;
+
+  /* Typography */
+  --font-display: "Outfit", sans-serif;
+  --font-body:    "Outfit", "Noto Sans SC", sans-serif;
+
+  /* Border system */
+  --border-thin:  2px;
+  --border:       3px;
+  --border-thick: 4px;
+
+  /* Shadow system — hard offset, no blur, Bauhaus layering */
+  --shadow-sm:    3px 3px 0px 0px var(--black);
+  --shadow:       4px 4px 0px 0px var(--black);
+  --shadow-md:    6px 6px 0px 0px var(--black);
+  --shadow-lg:    8px 8px 0px 0px var(--black);
+
+  /* Transitions — mechanical, snappy */
+  --fast:         150ms;
+  --normal:       200ms;
+  --ease:         ease-out;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--canvas);
+  color: var(--black);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: #000000;
+}
+h1 { font-size: clamp(3rem, 8vw, 6rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: 1.5rem; }
+
+small, .small { font-size: 1rem; font-weight: 500; }
+.text-muted { color: #555 !important; }
+
+/* Hero body text — bold and clear */
+.hero-lead {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.65;
+  max-width: 520px;
+}
+
+/* --- Focus --- */
+:focus-visible {
+  outline: var(--border-thin) solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 0;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--canvas); }
+::-webkit-scrollbar-thumb { background: var(--black); border-radius: 0; }
+
+/* ============================================================
+   NAVIGATION — thick bottom border, geometric logo
+   ============================================================ */
+.navbar {
+  background: var(--white);
+  border-bottom: var(--border-thick) solid var(--black);
+  position: sticky;
+  top: 0;
+  z-index: 1040;
+  padding: 0.6rem 0;
+}
+.navbar-toggler {
+  box-shadow: none !important;
+  border: var(--border-thin) solid var(--black);
+  border-radius: 0;
+  min-height: 44px; min-width: 44px;
+  background: var(--white);
+}
+.navbar-toggler:active {
+  transform: translate(2px, 2px);
+  box-shadow: none !important;
+}
+
+/* Geometric logo mark */
+.navbar-brand {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--black) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.navbar-brand .geo-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.navbar-brand .geo-mark span {
+  display: block;
+}
+.navbar-brand .geo-circle   { width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
+.navbar-brand .geo-square   { width: 11px; height: 11px; border-radius: 0; background: var(--blue); }
+.navbar-brand .geo-triangle { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 11px solid var(--yellow); }
+
+.navbar .nav-link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.55rem 1.2rem !important;
+  border: var(--border-thin) solid transparent;
+  border-radius: 0;
+  color: var(--black) !important;
+  transition: all var(--fast) var(--ease);
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+.navbar .nav-link:hover {
+  background: var(--yellow);
+  border-color: var(--black);
+}
+.navbar .nav-link.active {
+  background: var(--black);
+  color: var(--white) !important;
+  border-color: var(--black);
+}
+
+/* ============================================================
+   HERO — Color-block split
+   ============================================================ */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 60vh;
+  border-bottom: var(--border-thick) solid var(--black);
+}
+.hero-left {
+  flex: 1 1 50%;
+  background: var(--white);
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 4vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-right {
+  flex: 1 1 50%;
+  min-height: 300px;
+  background: var(--blue);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Geometric composition overlay on blue panel */
+.hero-right .geo-comp {
+  position: relative;
+  width: 240px; height: 240px;
+}
+.hero-right .geo-comp .circle {
+  position: absolute; top: 0; left: 0;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  border: var(--border-thick) solid var(--white);
+  background: transparent;
+}
+.hero-right .geo-comp .square {
+  position: absolute; top: 50px; left: 80px;
+  width: 100px; height: 100px;
+  border-radius: 0;
+  border: var(--border-thick) solid var(--yellow);
+  background: var(--yellow);
+  transform: rotate(45deg);
+}
+.hero-right .geo-comp .triangle {
+  position: absolute; bottom: 20px; left: 40px;
+  width: 0; height: 0;
+  border-left: 50px solid transparent;
+  border-right: 50px solid transparent;
+  border-bottom: 80px solid var(--white);
+  opacity: 0.7;
+}
+.hero-left .overline {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  margin-bottom: 0.5rem;
+}
+
+/* ============================================================
+   BUTTONS — hard shadow, press-down active
+   ============================================================ */
+.btn {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 2.4rem;
+  border-radius: 0;
+  border: var(--border-thick) solid var(--black);
+  box-shadow: var(--shadow);
+  transition: all var(--fast) var(--ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  min-width: 52px;
+  cursor: pointer;
+  background: var(--white);
+  color: var(--black);
+}
+.btn:hover { opacity: 0.92; }
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.btn-red    { background: var(--red);    color: var(--white); border-color: var(--black); }
+.btn-blue   { background: var(--blue);   color: var(--white); border-color: var(--black); }
+.btn-yellow { background: var(--yellow); color: var(--black); border-color: var(--black); }
+.btn-black  { background: var(--black);  color: var(--white); border-color: var(--black); }
+.btn-white  { background: var(--white);  color: var(--black); border-color: var(--black); }
+
+.btn-pill {
+  border-radius: 9999px;
+}
+
+/* ============================================================
+   CARDS — thick border, hard shadow, geometric corner marker
+   ============================================================ */
+.card {
+  background: var(--white);
+  border: var(--border-thick) solid var(--black);
+  border-radius: 0;
+  box-shadow: var(--shadow-md);
+  transition: all var(--normal) var(--ease);
+  position: relative;
+  overflow: visible;
+}
+/* Geometric corner marker — Bauhaus poster motif */
+.card::after {
+  content: '';
+  position: absolute;
+  top: -6px; right: -6px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: var(--border-thin) solid var(--black);
+  background: var(--yellow);
+  z-index: 1;
+}
+.card:nth-child(3n+2)::after {
+  border-radius: 0;
+  background: var(--red);
+}
+.card:nth-child(3n+3)::after {
+  border-radius: 0;
+  width: 0; height: 0;
+  border: none;
+  background: transparent;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 14px solid var(--blue);
+}
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translate(-1px, -1px);
+}
+.card-header {
+  background: var(--black);
+  color: var(--white);
+  border-bottom: var(--border-thin) solid var(--black);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.85rem 1.35rem;
+  border-radius: 0;
+}
+.card-body { padding: 1.5rem; }
+
+/* No corner marker on header-only cards */
+.card-header:first-child:last-child { /* header-only card — marker stays */ }
+
+/* Color-blocked card variants */
+.card-yellow { background: var(--yellow); }
+.card-yellow .card-header { background: var(--black); color: var(--yellow); }
+.card-blue   { background: var(--blue);  color: var(--white); }
+.card-blue .card-header   { background: var(--black); color: var(--white); }
+
+/* Panel card (form containers) */
+.card-panel {
+  background: var(--white);
+  border: var(--border) solid var(--black);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.card-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 8px; height: 100%;
+  background: var(--yellow);
+}
+
+/* ============================================================
+   STAT CARDS — color-blocked, geometric number containers
+   ============================================================ */
+.stat-card {
+  background: var(--white);
+  border: var(--border-thick) solid var(--black);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  transition: all var(--normal) var(--ease);
+  cursor: pointer;
+  position: relative;
+  text-align: center;
+}
+.stat-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translate(-2px, -2px);
+}
+.stat-card .stat-icon {
+  width: 48px; height: 48px;
+  min-width: 48px; min-height: 48px;
+  margin: 0 auto 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  border: var(--border-thin) solid var(--black);
+  box-shadow: var(--shadow-sm);
+}
+.stat-card:nth-child(4n+1) .stat-icon { border-radius: 50%; background: var(--white); color: var(--red); }
+.stat-card:nth-child(4n+2) .stat-icon { border-radius: 0; background: var(--white); color: var(--blue); }
+.stat-card:nth-child(4n+3) .stat-icon { border-radius: 0; background: var(--yellow); color: var(--black); transform: rotate(45deg); }
+.stat-card:nth-child(4n+3) .stat-icon i { transform: rotate(-45deg); }
+.stat-card:nth-child(4n+4) .stat-icon { border-radius: 50%; background: var(--black); color: var(--white); }
+
+.stat-card .stat-value {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--black);
+}
+.stat-card .stat-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #555;
+  margin-top: 0.35rem;
+}
+
+/* ============================================================
+   FORMS — hard borders, Bauhaus labels
+   ============================================================ */
+.form-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--black);
+  margin-bottom: 0.45rem;
+}
+.form-select, .form-control {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  background: var(--white);
+  border: var(--border-thin) solid var(--black);
+  border-radius: 0;
+  box-shadow: var(--shadow-sm);
+  padding: 0.6rem 0.8rem;
+  color: var(--black);
+  min-height: 44px;
+  transition: all var(--fast) var(--ease);
+}
+.form-select:focus, .form-control:focus {
+  border-color: var(--blue);
+  box-shadow: var(--shadow);
+  outline: none;
+  background: var(--white);
+}
+.form-select:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+/* ============================================================
+   TABLES — visible grid, thick borders
+   ============================================================ */
+.table {
+  font-size: 0.92rem;
+  border-collapse: collapse;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.table th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  background: var(--black);
+  border: var(--border-thin) solid var(--black);
+  padding: 0.75rem 1rem;
+  border-radius: 0;
+}
+.table td {
+  padding: 0.7rem 1rem;
+  border: var(--border-thin) solid var(--black);
+  color: var(--black);
+  background: var(--white);
+}
+.table tbody tr:hover td { background: var(--yellow); }
+
+/* ============================================================
+   BADGES — geometric containers
+   ============================================================ */
+.badge {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.35em 0.6em;
+  border-radius: 0;
+  border: var(--border-thin) solid var(--black);
+  box-shadow: var(--shadow-sm);
+  background: var(--white);
+  color: var(--black);
+}
+.badge.bg-primary { background: var(--white); color: var(--black); }
+.badge.bg-success { background: var(--black); color: var(--white); }
+
+/* ============================================================
+   RESULT CARDS — Bauhaus poster tiles
+   ============================================================ */
+.result-card {
+  position: relative;
+  background: var(--white);
+  border: var(--border-thick) solid var(--black);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  transition: all var(--normal) var(--ease);
+  height: 100%;
+  cursor: pointer;
+}
+.result-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translate(-2px, -2px);
+}
+.result-card .rank-badge {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 32px; height: 32px;
+  min-width: 32px; min-height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.88rem;
+  border: var(--border-thin) solid var(--black);
+  box-shadow: var(--shadow-sm);
+  background: var(--white);
+  color: var(--black);
+}
+/* Rotate rank shapes in geometric cycle */
+.result-card:nth-child(4n+1) .rank-badge { border-radius: 50%; background: var(--red); color: var(--white); }
+.result-card:nth-child(4n+2) .rank-badge { border-radius: 0; background: var(--blue); color: var(--white); }
+.result-card:nth-child(4n+3) .rank-badge { border-radius: 0; background: var(--yellow); }
+.result-card:nth-child(4n+4) .rank-badge { border-radius: 50%; background: var(--black); color: var(--white); }
+
+.stars { color: var(--yellow); letter-spacing: 2px; font-size: 0.85rem; }
+
+/* ============================================================
+   LOADING
+   ============================================================ */
+.loading-dots { display: flex; gap: 6px; justify-content: center; }
+.loading-dots span {
+  width: 8px; height: 8px;
+  background: var(--black);
+  animation: dotBounce 0.6s infinite ease-out alternate;
+}
+.loading-dots span:nth-child(1) { animation-delay: 0s; border-radius: 0; }
+.loading-dots span:nth-child(2) { animation-delay: 0.15s; border-radius: 50%; }
+.loading-dots span:nth-child(3) { animation-delay: 0.3s; border-radius: 0; }
+
+@keyframes dotBounce {
+  from { transform: translateY(0); opacity: 0.3; }
+  to   { transform: translateY(-8px); opacity: 1; }
+}
+
+/* ============================================================
+   FOOTER — black section
+   ============================================================ */
+footer {
+  background: var(--black) !important;
+  border-top: var(--border-thick) solid var(--black);
+  color: var(--text-on-dark);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2.5rem 0 !important;
+}
+
+/* ============================================================
+   SECTION COLOR BLOCKING
+   ============================================================ */
+.section-yellow { background: var(--yellow); border-top: var(--border-thick) solid var(--black); border-bottom: var(--border-thick) solid var(--black); }
+.section-blue   { background: var(--blue);   color: var(--white); border-top: var(--border-thick) solid var(--black); border-bottom: var(--border-thick) solid var(--black); }
+.section-red    { background: var(--red);    color: var(--white); border-top: var(--border-thick) solid var(--black); border-bottom: var(--border-thick) solid var(--black); }
+.section-blue .text-muted,
+.section-red .text-muted { color: rgba(255,255,255,0.55) !important; }
+.section-blue h2,
+.section-red h2 { color: var(--white); }
+
+/* ============================================================
+   ANIMATIONS — mechanical, no spring
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.3s ease-out both; }
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  :root {
+    --shadow:   3px 3px 0px 0px var(--black);
+    --shadow-md: 4px 4px 0px 0px var(--black);
+    --shadow-lg: 5px 5px 0px 0px var(--black);
+  }
+  body { font-size: 15px; }
+  h1 { font-size: 2.2rem; }
+  .hero { flex-direction: column; }
+  .hero-right { min-height: 200px; }
+  .hero-right .geo-comp { transform: scale(0.7); }
+  .stat-card .stat-value { font-size: 2rem; }
+  .card-body { padding: 1rem; }
+  .card-header { padding: 0.6rem 1rem; }
+}

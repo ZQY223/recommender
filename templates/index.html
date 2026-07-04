@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}Bauhaus Tourism — 概览{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+
+<!-- Hero — color-block split (White + Blue) -->
+<section class="hero">
+    <div class="hero-left">
+        <p class="overline">Form Follows Function</p>
+        <h1 class="mb-3" style="font-size:clamp(2.5rem,6vw,4.5rem);">智慧旅游<br>推荐系统</h1>
+        <p class="hero-lead mb-3">融合协同过滤与深度学习，从海量信息中精准发现属于你的下一段旅程。</p>
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="/recommend" class="btn btn-red">开始探索 <i class="bi bi-arrow-right ms-2"></i></a>
+            <a href="/compare" class="btn">查看评估</a>
+        </div>
+    </div>
+    <div class="hero-right">
+        <div class="geo-comp">
+            <div class="circle"></div>
+            <div class="square"></div>
+            <div class="triangle"></div>
+        </div>
+    </div>
+</section>
+
+{% if stats %}
+<!-- Stats — color-blocked yellow section -->
+<section class="section-yellow py-4">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                    <div class="stat-value">{{ stats.n_users | default(0) | string }}</div>
+                    <div class="stat-label">Users</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div class="stat-value">{{ stats.n_attractions | default(0) }}</div>
+                    <div class="stat-label">Attractions</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-star-fill"></i></div>
+                    <div class="stat-value">{{ (stats.n_ratings | default(0) // 1000) }}<small style="font-size:1rem;">K</small></div>
+                    <div class="stat-label">Ratings</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+                    <div class="stat-value">{{ (stats.sparsity * 100) | round(1) }}<small style="font-size:1rem;">%</small></div>
+                    <div class="stat-label">Sparsity</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Charts -->
+<section class="py-4">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-lg-6 fade-in">
+                <div class="card h-100">
+                    <div class="card-header">Attraction Types</div>
+                    <div class="card-body"><canvas id="typeChart" height="300"></canvas></div>
+                </div>
+            </div>
+            <div class="col-lg-6 fade-in" style="animation-delay:0.1s;">
+                <div class="card h-100">
+                    <div class="card-header">Rating Distribution</div>
+                    <div class="card-body"><canvas id="ratingChart" height="300"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pipeline — blue section -->
+<section class="section-blue py-4 mb-0">
+    <div class="container">
+        <h2 class="mb-3" style="color:var(--white);">Pipeline</h2>
+        <div class="row g-3">
+            <div class="col-6 col-lg-3 text-center">
+                <div class="p-3" style="border:var(--border-thin) solid rgba(255,255,255,0.6);">
+                    <span style="font-family:Outfit,sans-serif;font-weight:900;font-size:1.5rem;display:block;color:var(--yellow);">01</span>
+                    <span style="font-family:Outfit,sans-serif;font-weight:700;text-transform:uppercase;font-size:0.75rem;letter-spacing:0.08em;">数据采集</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3 text-center">
+                <div class="p-3" style="border:var(--border-thin) solid rgba(255,255,255,0.6);">
+                    <span style="font-family:Outfit,sans-serif;font-weight:900;font-size:1.5rem;display:block;color:var(--yellow);">02</span>
+                    <span style="font-family:Outfit,sans-serif;font-weight:700;text-transform:uppercase;font-size:0.75rem;letter-spacing:0.08em;">用户画像</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3 text-center">
+                <div class="p-3" style="border:var(--border-thin) solid rgba(255,255,255,0.6);background:var(--yellow);">
+                    <span style="font-family:Outfit,sans-serif;font-weight:900;font-size:1.5rem;display:block;color:var(--black);">03</span>
+                    <span style="font-family:Outfit,sans-serif;font-weight:700;text-transform:uppercase;font-size:0.75rem;letter-spacing:0.08em;color:var(--black);">算法引擎</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3 text-center">
+                <div class="p-3" style="border:var(--border-thin) solid rgba(255,255,255,0.6);">
+                    <span style="font-family:Outfit,sans-serif;font-weight:900;font-size:1.5rem;display:block;color:var(--yellow);">04</span>
+                    <span style="font-family:Outfit,sans-serif;font-weight:700;text-transform:uppercase;font-size:0.75rem;letter-spacing:0.08em;">交互界面</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% else %}
+<section class="py-5"><div class="container"><div class="card"><div class="card-body text-center py-5"><p>No data. Run <code>python run.py</code>.</p></div></div></div></section>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% if stats %}
+<script>
+Chart.defaults.color = '#121212';
+Chart.defaults.borderColor = '#121212';
+Chart.defaults.font.family = "'Outfit','Noto Sans SC',sans-serif";
+Chart.defaults.font.size = 13;
+Chart.defaults.font.weight = '600';
+Chart.defaults.plugins.tooltip.backgroundColor = '#FFFFFF';
+Chart.defaults.plugins.tooltip.titleColor = '#121212';
+Chart.defaults.plugins.tooltip.bodyColor = '#121212';
+Chart.defaults.plugins.tooltip.borderColor = '#121212';
+Chart.defaults.plugins.tooltip.borderWidth = 2;
+Chart.defaults.plugins.tooltip.cornerRadius = 0;
+
+new Chart(document.getElementById('typeChart'), {
+    type: 'doughnut',
+    data: {
+        labels: {{ stats.type_labels | tojson }},
+        datasets: [{
+            data: {{ stats.type_counts | tojson }},
+            backgroundColor: ['#D02020','#1040C0','#F0C020','#121212','#666666'],
+            borderColor: '#121212',
+            borderWidth: 3,
+        }]
+    },
+    options: {
+        responsive: true, maintainAspectRatio: false, cutout: '55%',
+        plugins: { legend: { position: 'bottom', labels: { padding: 24, usePointStyle: true, pointStyleWidth: 8, font: { family: "'Outfit',sans-serif", size: 12, weight: '700' } } } }
+    }
+});
+
+new Chart(document.getElementById('ratingChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ stats.rating_labels | tojson }}.map(x => x),
+        datasets: [{
+            data: {{ stats.rating_counts | tojson }},
+            backgroundColor: ['#D02020','#E05050','#F0C020','#1040C0','#121212'],
+            borderColor: '#121212',
+            borderWidth: 2,
+            borderRadius: 0,
+        }]
+    },
+    options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, grid: { color: '#CCC' }, ticks: { font: { weight: '700', size: 11 }, callback: v => (v/1000).toFixed(0)+'k' } },
+            x: { grid: { display: false }, ticks: { font: { weight: '700', size: 11 } } }
+        }
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

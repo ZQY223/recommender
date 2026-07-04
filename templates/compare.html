@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Bauhaus Tourism — 对比{% endblock %}
+{% block nav_compare %}active{% endblock %}
+
+{% block content %}
+
+<!-- Red section header -->
+<section class="section-red py-4">
+    <div class="container">
+        <p style="font-family:Outfit,sans-serif;font-weight:700;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--yellow);" class="mb-1">Quantitative Evaluation</p>
+        <h2 class="mb-0">算法对比</h2>
+        <p style="color:rgba(255,255,255,0.65);">三种推荐算法的全方位性能评估。</p>
+    </div>
+</section>
+
+<div class="container py-4">
+    {% if evaluation %}
+    <!-- Metrics Table -->
+    <div class="card mb-4 fade-in">
+        <div class="card-header">Metrics Table</div>
+        <div class="card-body p-0 table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        {% for algo in algorithms %}<th class="text-center">{{ algo }}</th>{% endfor %}
+                        <th class="text-center">Best</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in table_rows %}
+                    {% if row.is_section %}
+                    <tr>
+                        <td colspan="{{ algorithms|length + 2 }}" class="ps-3"
+                            style="background:var(--yellow);color:var(--black);font-weight:900;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;">
+                            {{ row.section }}
+                        </td>
+                    </tr>
+                    {% endif %}
+                    <tr>
+                        <td class="ps-3" style="font-weight:700;">{{ row.metric }}</td>
+                        {% for v in row.vals %}<td class="text-center">{{ v }}</td>{% endfor %}
+                        <td class="text-center" style="color:var(--red);font-weight:900;">{{ row.best }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-3 mb-3">
+        <div class="col-lg-6 fade-in" style="animation-delay:0.1s;">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between">
+                    RMSE <small style="font-weight:400;letter-spacing:0;">lower &#8595;</small>
+                </div>
+                <div class="card-body"><canvas id="rmseChart" height="300"></canvas></div>
+            </div>
+        </div>
+        <div class="col-lg-6 fade-in" style="animation-delay:0.2s;">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between">
+                    F1@10 <small style="font-weight:400;letter-spacing:0;">higher &#8593;</small>
+                </div>
+                <div class="card-body"><canvas id="f1Chart" height="300"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card fade-in mb-4" style="animation-delay:0.3s;">
+        <div class="card-header">Precision · Recall · F1 @10</div>
+        <div class="card-body"><canvas id="prfChart" height="360"></canvas></div>
+    </div>
+
+    {% else %}
+    <div class="card"><div class="card-body text-center py-5"><p style="font-weight:700;">No evaluation data. Run <code>python run.py</code>.</p></div></div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% if evaluation %}
+<script>
+Chart.defaults.color = '#121212';
+Chart.defaults.borderColor = '#121212';
+Chart.defaults.font.family = "'Outfit','Noto Sans SC',sans-serif";
+Chart.defaults.font.size = 13;
+Chart.defaults.font.weight = '600';
+Chart.defaults.plugins.tooltip.backgroundColor = '#FFFFFF';
+Chart.defaults.plugins.tooltip.titleColor = '#121212';
+Chart.defaults.plugins.tooltip.bodyColor = '#121212';
+Chart.defaults.plugins.tooltip.borderColor = '#121212';
+Chart.defaults.plugins.tooltip.borderWidth = 2;
+Chart.defaults.plugins.tooltip.cornerRadius = 0;
+
+const algorithms = {{ algorithms | tojson }};
+const evalData = {{ evaluation | tojson }};
+const bauhaus = ['#D02020','#1040C0','#F0C020'];
+
+new Chart(document.getElementById('rmseChart'), {
+    type: 'bar',
+    data: {
+        labels: algorithms,
+        datasets: [{
+            label: 'RMSE',
+            data: algorithms.map(a => evalData[a].RMSE || 0),
+            backgroundColor: bauhaus,
+            borderColor: '#121212',
+            borderWidth: 2,
+            borderRadius: 0,
+        }]
+    },
+    options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: false, grid: { color: '#CCC' }, ticks: { font: { weight: '700', size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { weight: '700', size: 11 } } }
+        }
+    }
+});
+
+new Chart(document.getElementById('f1Chart'), {
+    type: 'bar',
+    data: {
+        labels: algorithms,
+        datasets: [{
+            label: 'F1@10',
+            data: algorithms.map(a => evalData[a]['F1@10'] || 0),
+            backgroundColor: bauhaus,
+            borderColor: '#121212',
+            borderWidth: 2,
+            borderRadius: 0,
+        }]
+    },
+    options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, grid: { color: '#CCC' }, ticks: { font: { weight: '700', size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { weight: '700', size: 11 } } }
+        }
+    }
+});
+
+new Chart(document.getElementById('prfChart'), {
+    type: 'bar',
+    data: {
+        labels: algorithms,
+        datasets: [
+            { label: 'P@10', data: algorithms.map(a => evalData[a]['Precision@10']||0), backgroundColor: '#D02020', borderColor: '#121212', borderWidth: 2, borderRadius: 0 },
+            { label: 'R@10', data: algorithms.map(a => evalData[a]['Recall@10']||0),    backgroundColor: '#1040C0', borderColor: '#121212', borderWidth: 2, borderRadius: 0 },
+            { label: 'F1@10', data: algorithms.map(a => evalData[a]['F1@10']||0),       backgroundColor: '#F0C020', borderColor: '#121212', borderWidth: 2, borderRadius: 0 },
+        ]
+    },
+    options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, pointStyleWidth: 8, padding: 24, font: { family: "'Outfit',sans-serif", size: 12, weight: '700' } } } },
+        scales: {
+            y: { beginAtZero: true, grid: { color: '#CCC' }, ticks: { font: { weight: '700', size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { weight: '700', size: 11 } } }
+        }
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

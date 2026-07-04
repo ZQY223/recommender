@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Bauhaus Tourism — 推荐{% endblock %}
+{% block nav_recommend %}active{% endblock %}
+
+{% block content %}
+
+<!-- Blue section header -->
+<section class="section-blue py-4">
+    <div class="container">
+        <p class="overline mb-1" style="color:var(--yellow);font-family:Outfit,sans-serif;font-weight:700;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.15em;">Personalized Recommendation</p>
+        <h2 class="mb-0">个性化推荐</h2>
+        <p style="color:rgba(255,255,255,0.65);">选择用户与算法生成专属推荐列表。</p>
+    </div>
+</section>
+
+<div class="container py-4">
+
+    <!-- Config Panel — with yellow left bar -->
+    <div class="card-panel p-3 p-lg-4 mb-4 fade-in">
+        <form id="recommendForm" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="userSelect" class="form-label">User ID</label>
+                <select class="form-select" id="userSelect" required>
+                    <option value="">— Select —</option>
+                    {% for u in users %}
+                    <option value="{{ u.user_id }}">{{ u.user_id }} · {{ u.gender }} · {{ u.age }}y · {{ u.city }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="algorithmSelect" class="form-label">Algorithm</label>
+                <select class="form-select" id="algorithmSelect">
+                    <option value="user_cf">User-CF</option>
+                    <option value="item_cf">Item-CF</option>
+                    <option value="ncf" selected>NCF</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="topKSelect" class="form-label">Top-K</label>
+                <select class="form-select" id="topKSelect">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-red w-100" id="submitBtn">
+                    生成推荐 <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div id="loadingDiv" class="text-center py-5 d-none">
+        <div class="loading-dots mb-3"><span></span><span></span><span></span></div>
+        <p style="font-family:Outfit,sans-serif;font-weight:700;text-transform:uppercase;font-size:0.7rem;letter-spacing:0.1em;">Computing...</p>
+    </div>
+
+    <div id="errorDiv" role="alert" aria-live="assertive" class="alert border-0 d-none fade-in"
+         style="border:var(--border-thick) solid var(--red) !important;border-radius:0;background:rgba(208,32,32,0.06);color:var(--red);font-weight:700;"></div>
+
+    <div id="resultsDiv" class="d-none fade-in">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <span style="font-family:Outfit,sans-serif;font-weight:900;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;">Results</span>
+            <span id="resultInfo" class="badge"></span>
+        </div>
+        <div id="resultsContainer" class="row g-3"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('recommendForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const userId = document.getElementById('userSelect').value;
+    const algorithm = document.getElementById('algorithmSelect').value;
+    const topK = document.getElementById('topKSelect').value;
+    if (!userId) return;
+
+    document.getElementById('loadingDiv').classList.remove('d-none');
+    document.getElementById('resultsDiv').classList.add('d-none');
+    document.getElementById('errorDiv').classList.add('d-none');
+    document.getElementById('submitBtn').disabled = true;
+
+    try {
+        const resp = await fetch('/api/recommend', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: userId, algorithm, top_k: parseInt(topK) }),
+        });
+        const data = await resp.json();
+        if (data.error) {
+            document.getElementById('errorDiv').textContent = data.error;
+            document.getElementById('errorDiv').classList.remove('d-none');
+        } else {
+            document.getElementById('resultInfo').textContent = `${algorithm} · ${userId} · K=${topK}`;
+            document.getElementById('resultsContainer').innerHTML = data.results.map((r,i) => {
+                const tags = r.tags ? r.tags.split('|').slice(0,2).map(t =>
+                    `<span class="badge me-1">${t}</span>`
+                ).join('') : '';
+                return `
+                <div class="col-md-6 col-lg-4 col-xl-3" style="animation:fadeIn 0.3s ease-out both;animation-delay:${i*0.05}s;">
+                    <div class="result-card">
+                        <div class="rank-badge">${String(i+1).padStart(2,'0')}</div>
+                        <div class="pe-5">
+                            <h6 style="font-family:Outfit,sans-serif;font-weight:900;font-size:0.9rem;text-transform:uppercase;color:#121212;margin-bottom:0.25rem;">${r.name}</h6>
+                            <p class="text-muted small mb-2" style="font-size:0.7rem;">
+                                <i class="bi bi-geo-alt-fill me-1" style="color:var(--red);"></i>${r.city}
+                                <span class="mx-1">|</span>${r.type}
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="stars">${'&#9679;'.repeat(Math.round(r.avg_rating))}${'&#9675;'.repeat(5-Math.round(r.avg_rating))}</span>
+                            <small style="font-family:Outfit,sans-serif;font-weight:700;">${r.avg_rating}</small>
+                            <span class="badge ms-auto" style="background:var(--black);color:var(--white);">${r.pred_score}</span>
+                        </div>
+                        <div class="small">${tags}</div>
+                    </div>
+                </div>`;
+            }).join('');
+            document.getElementById('resultsDiv').classList.remove('d-none');
+        }
+    } catch(err) {
+        document.getElementById('errorDiv').textContent = 'Error: ' + err.message;
+        document.getElementById('errorDiv').classList.remove('d-none');
+    } finally {
+        document.getElementById('loadingDiv').classList.add('d-none');
+        document.getElementById('submitBtn').disabled = false;
+    }
+});
+</script>
+{% endblock %}

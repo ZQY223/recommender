@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bauhaus Tourism{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="geo-mark">
+                    <span class="geo-circle"></span>
+                    <span class="geo-square"></span>
+                    <span class="geo-triangle"></span>
+                </span>
+                TOURISM
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-label="Toggle navigation" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link {% block nav_home %}{% endblock %}" href="/">首页</a></li>
+                    <li class="nav-item"><a class="nav-link {% block nav_recommend %}{% endblock %}" href="/recommend">推荐</a></li>
+                    <li class="nav-item"><a class="nav-link {% block nav_compare %}{% endblock %}" href="/compare">对比</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <span style="font-weight:900;">TOURISM</span> RECOMMENDER · BAUHAUS EDITION
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    USER-CF · ITEM-CF · NCF · 2026
+                </div>
+            </div>
+            <div class="text-center mt-3" style="opacity:0.3;">
+                <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin:0 2px;"></span>
+                <span style="display:inline-block;width:8px;height:8px;border-radius:0;background:#fff;margin:0 2px;"></span>
+                <span style="display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid #fff;margin:0 2px;vertical-align:middle;"></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash('C:\\\\Users\\\\MECHREVO\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe' -c ' *)",
+      "Bash(\"C:\\\\Users\\\\MECHREVO\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe\" -m pip install pandas numpy scipy scikit-learn torch flask matplotlib -q)",
+      "Bash(\"C:\\\\Users\\\\MECHREVO\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe\" run.py --skip-data)",
+      "Bash(\"C:\\\\Users\\\\MECHREVO\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe\" run.py --web-only)",
+      "Bash(curl -s http://127.0.0.1:5000/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:5000/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:5000/recommend)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:5000/compare)",
+      "Bash(curl -s -X POST http://127.0.0.1:5000/api/recommend -H \"Content-Type: application/json\" -d \"{\\\\\"user_id\\\\\":\\\\\"U0001\\\\\",\\\\\"algorithm\\\\\":\\\\\"ncf\\\\\",\\\\\"top_k\\\\\":3}\" -o /dev/null -w \"%{http_code}\")",
+      "WebFetch(domain:ui-ux-pro-max-skill.com)",
+      "WebSearch",
+      "Bash(ls \"C:\\\\Users\\\\MECHREVO\\\\.claude\\\\skills\\\\\" 2>/dev/null || echo \"NO_SKILLS_DIR\"; ls \"C:\\\\Users\\\\MECHREVO\\\\.claude\\\\\" 2>/dev/null)",
+      "Read(//c/Users/MECHREVO/.claude/skills\" 2>/dev/**)",
+      "Bash(npm --version)",
+      "Bash(ls \"C:\\\\Users\\\\MECHREVO\\\\.claude\\\\\" 2>/dev/null; echo \"---\"; cat \"C:\\\\Users\\\\MECHREVO\\\\.claude\\\\settings.json\" 2>/dev/null || echo \"NO_SETTINGS\")",
+      "Read(//c/Users/MECHREVO/.claude\" 2>/dev/null; echo ---; cat C:UsersMECHREVO.claudesettings.json 2>/dev/**)",
+      "Bash(npm install *)",
+      "Bash(\"C:\\\\Users\\\\MECHREVO\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe\" .claude/skills/ui-ux-pro-max/scripts/search.py \"tourism travel recommendation dashboard SaaS\" --design-system -p \"Smart Tourism Recommender\" -f markdown)",
+      "Bash(mkdir -p 'C:\\\\Users\\\\MECHREVO/.claude/skills')",
+      "Bash(cp -r C:/Users/MECHREVO/Desktop/recommender/.claude/skills/ui-ux-pro-max 'C:\\\\Users\\\\MECHREVO/.claude/skills/ui-ux-pro-max')",
+      "Bash(cp -r C:/Users/MECHREVO/Desktop/recommender/.claude/skills/frontend-design 'C:\\\\Users\\\\MECHREVO/.claude/skills/frontend-design')",
+      "Bash(\"C:\\\\Users\\\\MECHREVO\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe\" -c \"import docx; print\\(docx.__version__\\)\")"
+    ]
+  }
+}
